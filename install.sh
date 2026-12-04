@@ -27,7 +27,7 @@ link_config() {
 
   if [ ! -d "$src" ] && [ ! -f "$src" ]; then
     warn "Source not found, skipping: $src"
-    return 1
+    return 0
   fi
 
   # Already a correct symlink
@@ -59,7 +59,12 @@ fi
 # ── Submodules ─────────────────────────────────────────────
 
 info "Initializing git submodules..."
-git -C "$DOTFILES_DIR" submodule update --init --recursive
+git -C "$DOTFILES_DIR" submodule sync --recursive
+if ! git -C "$DOTFILES_DIR" submodule update --init --recursive; then
+  error "Submodule checkout failed. A pinned submodule commit is probably missing on its remote.
+       Push the submodule branch before the parent repo, then retry.
+       Inspect with: git -C \"$DOTFILES_DIR\" submodule status --recursive"
+fi
 info "Submodules ready."
 
 # ── Symlinks ───────────────────────────────────────────────

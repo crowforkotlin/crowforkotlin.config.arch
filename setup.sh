@@ -54,6 +54,7 @@ setup_yay() {
   else
     info "Building yay from AUR..."
     mkdir -p ~/develop/github
+    rm -rf ~/develop/github/yay
     git clone https://aur.archlinux.org/yay.git ~/develop/github/yay
     (cd ~/develop/github/yay && makepkg -si --noconfirm)
     rm -rf ~/develop/github/yay
@@ -66,7 +67,7 @@ setup_yay() {
     visual-studio-code-bin aliyun-adrive-bin clash-verge-rev-bin \
     linuxqq-clipsync-git paru android-studio \
     ab-download-manager-bin wps-office-cn \
-    dms-shell-git
+    dux-shell
   info "yay packages installed."
 }
 
