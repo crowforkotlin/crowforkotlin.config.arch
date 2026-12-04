@@ -65,7 +65,7 @@ setup_yay() {
   yay -Syu --noconfirm --needed \
     niri-sidebar-git rime-ice-git ttf-jetbrains-maple-mono-nf-xx-xx \
     visual-studio-code-bin aliyun-adrive-bin clash-verge-rev-bin \
-    linuxqq-clipsync-git paru android-studio \
+    linuxqq-wayland-fix-git paru android-studio \
     ab-download-manager-bin wps-office-cn \
     dux-shell
   info "yay packages installed."
