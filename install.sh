@@ -3,9 +3,12 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 BACKUP_DIR="$HOME/.config.bak.$(date +%Y%m%d%H%M%S)"
+FORCE=0
+backup_count=0
+skipped_count=0
 
 # ~/.config/ targets
-CONFIG_TARGETS=(ghostty niri nvim tmux matugen fcitx5 satty)
+CONFIG_TARGETS=(ghostty niri nvim tmux matugen fcitx5 satty ccstatusline)
 
 # special targets: name -> destination path
 declare -A EXTRA_TARGETS=(
@@ -19,6 +22,32 @@ error() {
   printf "\033[1;31m[ERROR]\033[0m %s\n" "$*"
   exit 1
 }
+
+usage() {
+  cat <<'EOF'
+Usage: ./install.sh [--force]
+
+Update git submodules and create symlinks from the dotfiles repository into
+$HOME. Existing symlinks pointing to the correct source are skipped.
+
+By default an existing target that is not a symlink to this repository is
+left untouched and reported. With --force it is moved to
+$HOME/.config.bak.<timestamp> before the symlink is created.
+
+Options:
+  --force     Back up and replace existing non-symlink targets
+  -h, --help  Show this help
+EOF
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --force) FORCE=1 ;;
+    -h|--help) usage; exit 0 ;;
+    *) error "Unknown option: $1 (try --help)" ;;
+  esac
+  shift
+done
 
 link_config() {
   local name="$1"
@@ -36,8 +65,13 @@ link_config() {
     return 0
   fi
 
-  # Existing file/dir at destination — back it up
+  # Existing file/dir at destination — keep it unless --force is given
   if [ -e "$dst" ] || [ -L "$dst" ]; then
+    if [ "$FORCE" -ne 1 ]; then
+      warn "Skipped existing target (not linked to dotfiles): $dst (use --force to back up and replace)"
+      skipped_count=$((skipped_count + 1))
+      return 0
+    fi
     mkdir -p "$BACKUP_DIR"
     mv "$dst" "$BACKUP_DIR/$name"
     warn "Backed up: $dst -> $BACKUP_DIR/$name"
@@ -69,8 +103,6 @@ info "Submodules ready."
 
 # ── Symlinks ───────────────────────────────────────────────
 
-backup_count=0
-
 # ~/.config/ targets
 for name in "${CONFIG_TARGETS[@]}"; do
   link_config "$name" "$DOTFILES_DIR/$name" "$HOME/.config/$name"
@@ -88,5 +120,8 @@ echo
 if [ "$backup_count" -gt 0 ]; then
   info "Done. $backup_count existing config(s) backed up to: $BACKUP_DIR"
 else
-  info "Done. All symlinks created."
+  info "Done. All symlinks ready."
+fi
+if [ "$skipped_count" -gt 0 ]; then
+  warn "$skipped_count existing target(s) were left untouched. Rerun with --force to back them up and replace them with dotfiles symlinks."
 fi

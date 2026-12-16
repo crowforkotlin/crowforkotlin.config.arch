@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "model",
+        "color": "hex:9CC7FF"
+      },
+      {
+        "id": "2",
+        "type": "separator",
+        "color": "hex:A8B3C7"
+      },
+      {
+        "id": "3",
+        "type": "context-length",
+        "color": "hex:E6EDF3"
+      },
+      {
+        "id": "4",
+        "type": "separator",
+        "color": "hex:A8B3C7"
+      },
+      {
+        "id": "5",
+        "type": "git-branch",
+        "color": "hex:D2BDFF"
+      },
+      {
+        "id": "6",
+        "type": "separator",
+        "color": "hex:A8B3C7"
+      },
+      {
+        "id": "7",
+        "type": "git-changes",
+        "color": "hex:F6D58A"
+      }
+    ],
+    [],
+    []
+  ],
+  "colorLevel": 3,
+  "defaultPaddingSide": "both",
+  "inheritSeparatorColors": false,
+  "globalBold": true,
+  "gitCacheTtlSeconds": 5,
+  "terminalWidthCacheTtlSeconds": 5,
+  "customCommandCacheTtlSeconds": 0,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  },
+  "installation": {
+    "method": "pinned",
+    "installedVersion": "2.2.34"
+  }
+}

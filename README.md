@@ -36,14 +36,27 @@ Initialize submodules, back up existing configs, and create symbolic links.
 ./setup.sh
 ```
 
-Install packages (pacman / yay / paru), configure fonts, cursor, swap, and brightness.
+Install missing packages (pacman / yay / paru) with an optional whiptail package
+checklist, configure fonts, cursor, swap, and brightness. Existing entries are
+skipped; pass `--force` to redo, `--no-tui` to skip package selection.
+
+### Matugen / Claude Code colors
+
+```bash
+./setup-matugen.sh [wallpaper]
+```
+
+Install the claude-skins plugin when `claude` is available, and apply matugen
+colors to ccstatusline and claude-skins. Pass a wallpaper path to run matugen
+first; without a path it reapplies the cached colors.
 
 ## Scripts
 
-| Script         | Purpose                                  |
-| -------------- | ---------------------------------------- |
-| `install.sh`   | Submodule init + symlink deployment      |
-| `setup.sh`     | System packages and environment config   |
+| Script             | Purpose                                      |
+| ------------------ | -------------------------------------------- |
+| `install.sh`       | Submodule init + symlink deployment          |
+| `setup.sh`         | System packages and environment config       |
+| `setup-matugen.sh` | claude-skins plugin + matugen color apply    |
 
 ## Documentation
 
