@@ -112,7 +112,7 @@ setup_pacman() {
     ddcutil obs-studio inter-font ttf-fira-code zenity baobab gdu
     dnsmasq clang cmake os-prober grub efibootmgr dconf-editor wine
     fsearch less
-    niri quickshell matugen satty wf-recorder
+    niri quickshell matugen satty wf-recorder slurp
     dgop accountsservice
     base-devel
   )
